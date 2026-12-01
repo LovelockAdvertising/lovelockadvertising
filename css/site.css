@@ -474,27 +474,27 @@ p { margin: 0; }
 }
 .quote__toggle:hover { color: var(--ink); text-decoration: underline; }
 
-/* ---------- Closing CTA ---------- */
+/* ---------- Closing CTA: centred navy panel ---------- */
 .cta {
-  border: 1px solid var(--line); border-radius: 12px;
-  padding: 48px 28px;
-  background: var(--navy); border-color: var(--navy);
-  display: grid; gap: 32px;
+  border-radius: 14px;
+  padding: 56px 24px;
+  background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  text-align: center;
 }
-.cta h2 { font-size: clamp(38px, 5vw, 64px); max-width: 660px; color: var(--bg); }
-.cta p { color: #D5D9E8; margin-top: 16px; max-width: 560px; font-size: 18px; }
-.cta__actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.cta h2 { font-size: clamp(38px, 5vw, 64px); max-width: 760px; margin: 0 auto; color: var(--bg); }
+.cta p { color: #D5D9E8; margin: 18px auto 0; max-width: 580px; font-size: 18px; }
+.cta__actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .cta__note { font-size: 14px; color: #B9C0D9; }
 .cta .btn--primary {
   background: var(--pink); color: var(--navy); border-color: var(--pink);
-  font-size: 24px; padding: 20px 48px;
+  font-size: 18px; padding: 18px 40px;
   transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
 }
 .cta .btn--primary:hover { background: var(--teal); border-color: var(--teal); transform: translateY(-2px); }
-@media (max-width: 519px) { .cta .btn--primary { width: 100%; } }
+@media (max-width: 519px) { .cta .btn--primary { width: 100%; } .cta__actions { align-self: stretch; } }
 @media (min-width: 900px) {
-  .cta { grid-template-columns: 1fr auto; align-items: center; padding: 64px; gap: 64px; }
-  .cta__actions { align-items: center; }
+  .cta { padding: 88px 64px; gap: 40px; }
 }
 
 /* ---------- Footer ---------- */
@@ -877,7 +877,7 @@ p { margin: 0; }
 /* ---------- Press: clients featured in ----------
    Each row holds two identical sets; the track slides by exactly one set (-50%)
    so the loop is seamless. Spacing uses margin-right, not gap, to keep that maths exact. */
-.press { padding: 0; text-align: center; }
+.press { padding: 40px 0 0; text-align: center; }
 .press .eyebrow { margin-bottom: 26px; }
 .press__rows { display: grid; gap: 22px; }
 .press__row {
