@@ -71,7 +71,6 @@ p { margin: 0; }
   color: var(--navy);
   margin-bottom: 18px;
 }
-.eyebrow::before { content: ""; width: 20px; height: 3px; background: var(--pink); border-radius: 2px; }
 .h2 { font-size: clamp(36px, 5vw, 60px); }
 .lede { font-size: 18px; color: var(--muted); max-width: 580px; margin-top: 18px; }
 .section-head { margin-bottom: 48px; }
@@ -234,7 +233,7 @@ p { margin: 0; }
   .nav { display: flex; gap: 32px; }
   .header__phone { display: inline-flex; }
   .menu-btn, .call-btn, .mobile-nav, .mobile-nav.is-open { display: none; }
-  /* Logo scaled so its visible width matches the phone + "Let's chat" group on the right */
+  /* Logo scaled so its visible width matches the phone + "Get in touch" group on the right */
   .header .wordmark img { height: 38px; }
 }
 
@@ -363,13 +362,7 @@ p { margin: 0; }
   box-shadow: 0 1px 2px rgba(35,57,114,.06), 0 8px 24px rgba(35,57,114,.07);
   transition: border-color .2s ease;
 }
-.service::before {
-  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px;
-  height: 5px; background: var(--pink); border-radius: 14px 14px 0 0;
-  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
-}
 .service:hover { border-color: var(--navy); }
-.service:hover::before { transform: scaleX(1); }
 .service__num { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .08em; }
 .service h3 { font-size: 30px; margin-top: 28px; }
 .service p { color: var(--muted); margin-top: 12px; flex: 1; }
@@ -645,8 +638,8 @@ p { margin: 0; }
   background: var(--surface); border-radius: 14px; overflow: hidden;
   box-shadow: 0 1px 2px rgba(35,57,114,.06), 0 8px 24px rgba(35,57,114,.07);
 }
-.feature__img { margin: 0; aspect-ratio: 1200 / 630; overflow: hidden; background: var(--card); }
-.feature__img img { width: 100%; height: 100%; object-fit: cover; }
+.feature__img { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card); }
+.feature__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .feature__body { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px 30px; }
 .feature__body .case__meta { margin-top: 18px; }
 .feature__story { color: var(--muted); margin-top: 14px; }
@@ -726,7 +719,6 @@ p { margin: 0; }
   .services--2 { grid-template-columns: 1fr 1fr; }
 }
 .service--static:hover { border-color: transparent; }
-.service--static:hover::before { transform: scaleX(0); }
 .service h3.service__title--sm { font-size: 24px; margin-top: 20px; }
 .service__icon {
   width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
@@ -897,7 +889,6 @@ p { margin: 0; }
    so the loop is seamless. Spacing uses margin-right, not gap, to keep that maths exact. */
 .press { padding: 0; text-align: center; }
 .press .eyebrow { margin-bottom: 26px; }
-.press .eyebrow::before { display: none; }
 .press__rows { display: grid; gap: 22px; }
 .press__row {
   overflow: hidden;
