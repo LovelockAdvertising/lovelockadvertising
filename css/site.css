@@ -84,10 +84,10 @@ p { margin: 0; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font-family: var(--font-head); font-size: 18px; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 0.03em;
+  font-family: var(--font-body); font-size: 16px; font-weight: 500;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  padding: 13px 28px;
+  padding: 14px 28px;
   border-radius: 999px;
   border: 1px solid transparent;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
@@ -98,7 +98,9 @@ p { margin: 0; }
 .btn--primary:hover { background: var(--teal); color: var(--navy); }
 .btn--ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
 .btn--ghost:hover { background: var(--pink); }
-.btn--sm { padding: 9px 20px; font-size: 16px; }
+.btn--sm { padding: 10px 20px; font-size: 15px; }
+.btn__arrow { transition: transform .15s ease; }
+.btn:hover .btn__arrow { transform: translateX(3px); }
 
 .text-link {
   display: inline-flex; align-items: center; gap: 6px;
@@ -149,11 +151,6 @@ p { margin: 0; }
 }
 .nav a:hover { border-bottom-color: var(--navy); }
 .header__actions { display: none; align-items: center; gap: 24px; }
-.header__phone {
-  align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap;
-}
-.header__phone:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Round tap-to-call button beside Menu (mobile only) */
 .call-btn {
   display: inline-grid; place-items: center; flex: none;
@@ -231,9 +228,7 @@ p { margin: 0; }
   .header__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .header__actions { display: flex; justify-self: end; }
   .nav { display: flex; gap: 32px; }
-  .header__phone { display: inline-flex; }
   .menu-btn, .call-btn, .mobile-nav, .mobile-nav.is-open { display: none; }
-  /* Logo scaled so its visible width matches the phone + "Get in touch" group on the right */
   .header .wordmark img { height: 38px; }
 }
 
@@ -538,6 +533,9 @@ p { margin: 0; }
 }
 .hero__line { display: block; }
 .hero--centred .hero__sub { margin-left: auto; margin-right: auto; max-width: 720px; }
+/* Home hero: longer intro paragraph, set a touch smaller and wider */
+.hero--centred .hero__sub--long { font-size: 17px; line-height: 1.65; max-width: 780px; }
+@media (max-width: 519px) { .hero--centred .hero__sub--long { font-size: 16px; } }
 .hero--centred .hero__actions { justify-content: center; }
 @media (min-width: 960px) {
   .hero--centred { padding: 88px 0 104px; }
@@ -624,10 +622,13 @@ p { margin: 0; }
 
 /* Wide card (work page): spans the grid, photo beside the text on desktop */
 @media (min-width: 768px) { .case--wide { grid-column: 1 / -1; } }
+/* Thorn's portrait photo: keep the sky in view with the cottage in the lower third */
+.case--wide .case__img { aspect-ratio: 4 / 3; }
+.case--wide .case__img img { object-position: 50% 62%; }
 @media (min-width: 960px) {
   .case--wide { flex-direction: row; }
-  .case--wide .case__img { flex: 0 0 55%; aspect-ratio: auto; min-height: 380px; position: relative; }
-  .case--wide .case__img img { position: absolute; inset: 0; object-position: center; }
+  .case--wide .case__img { flex: 0 0 38%; aspect-ratio: auto; min-height: 520px; position: relative; }
+  .case--wide .case__img img { position: absolute; inset: 0; }
   .case--wide .case__body { padding: 40px 40px 36px; }
   .case--wide h3 { font-size: 38px; }
 }
