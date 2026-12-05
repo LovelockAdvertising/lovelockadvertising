@@ -724,6 +724,18 @@ p { margin: 0; }
 .split__copy .h2 + p { margin-top: 28px; }
 .split__copy .text-link, .split__copy .btn { margin-top: 28px; }
 @media (min-width: 960px) { .split { grid-template-columns: 1fr 1fr; gap: 80px; } }
+/* About "My story": Then and Now rows zig-zag on desktop, photo first on mobile */
+.story .split + .split { margin-top: 72px; }
+.story .section-head { text-align: center; }
+.story .section-head .lede { margin-left: auto; margin-right: auto; }
+@media (min-width: 960px) {
+  .split--flip > :first-child { order: 2; }
+  .story .section-head { margin-bottom: 144px; }
+  .story .split + .split { margin-top: 136px; }
+  /* Narrower photo column so the portrait shots don't dominate */
+  .story .split { grid-template-columns: 5fr 7fr; }
+  .story .split--flip { grid-template-columns: 7fr 5fr; }
+}
 
 .photo {
   margin: 0; background: var(--card); border: 1px solid var(--line);
