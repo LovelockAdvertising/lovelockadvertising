@@ -11,6 +11,7 @@
   function setOpen(open) {
     btn.setAttribute('aria-expanded', String(open));
     panel.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
   }
   btn.addEventListener('click', function () {
     setOpen(btn.getAttribute('aria-expanded') !== 'true');

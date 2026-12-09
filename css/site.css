@@ -176,16 +176,25 @@ p { margin: 0; }
 .menu-btn[aria-expanded="true"] .menu-btn__bars::before { top: 4px; transform: rotate(45deg); }
 .menu-btn[aria-expanded="true"] .menu-btn__bars::after { top: 4px; transform: rotate(-45deg); }
 
+/* Mobile menu: a full-screen panel under the header with big, plain links */
 .mobile-nav {
   display: none;
-  border-top: 1px solid var(--line);
-  background: inherit;
-  padding: 8px var(--gutter) 24px;
+  position: absolute; top: 100%; left: 0; right: 0;
+  height: calc(100vh - 72px); height: calc(100dvh - 72px); overflow-y: auto;
+  background: var(--bg); border-top: 1px solid var(--line);
+  padding: 20px var(--gutter) 40px;
 }
-.mobile-nav.is-open { display: block; }
-.mobile-nav a:not(.btn) {
-  display: block; padding: 14px 0; border-bottom: 1px solid var(--line);
-  font-weight: 500; color: var(--ink); text-decoration: none;
+.mobile-nav.is-open { display: flex; flex-direction: column; }
+html.menu-open { overflow: hidden; }
+.mobile-nav > a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none;
+}
+/* Current page: a small pink dot beside the link */
+.mobile-nav > a[aria-current="page"]::after {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--pink); box-shadow: 0 0 0 2px var(--navy);
 }
 
 /* Services dropdown (desktop). Hover or clicking the Services button opens it */
@@ -215,13 +224,18 @@ p { margin: 0; }
 }
 .nav .nav__menu a:hover, .nav .nav__menu a[aria-current="page"] { background: var(--pink); }
 
-/* Service pages indented under Services in the mobile menu */
+/* Services in the mobile menu: a small label over a 2x2 grid of tiles */
 .mobile-nav__label {
-  display: block; padding: 14px 0 6px;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  display: block; padding: 18px 0 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
 }
-.mobile-nav .mobile-nav__sub a { padding-left: 18px; font-size: 15px; color: var(--muted); }
-.mobile-nav .mobile-nav__sub a[aria-current="page"] { color: var(--ink); }
+.mobile-nav__sub { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.mobile-nav__sub a {
+  display: block; padding: 14px 16px; border-radius: 12px;
+  background: var(--surface); border: 2px solid transparent;
+  font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: none;
+}
+.mobile-nav__sub a[aria-current="page"] { background: var(--pink); border-color: var(--navy); }
 
 @media (min-width: 960px) {
   /* Logo left, menu centred, phone + CTA right */
@@ -666,17 +680,6 @@ p { margin: 0; }
 
 /* Current page in the menus */
 .nav a[aria-current="page"] { border-bottom-color: var(--navy); }
-/* Mobile menu: current page gets a pink pill, navy edge and a "You're here" tag */
-.mobile-nav a[aria-current="page"],
-.mobile-nav .mobile-nav__sub a[aria-current="page"] {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin: 4px 0; padding: 12px 14px; border-bottom: 0; border-left: 4px solid var(--navy);
-  border-radius: 8px; background: var(--pink); color: var(--ink); font-weight: 700;
-}
-.mobile-nav a[aria-current="page"]::after {
-  content: "You're here"; font-size: 11px; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy);
-}
 
 /* ---------- Page hero ---------- */
 .page-hero { padding: 40px 0 64px; border-bottom: 1px solid var(--line); }
