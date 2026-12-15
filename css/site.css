@@ -628,6 +628,10 @@ html.menu-open { overflow: hidden; }
 }
 .case .text-link { margin-top: 0; }
 @media (min-width: 768px) { .cases { grid-template-columns: 1fr 1fr; gap: 24px; } }
+/* An odd card out on the last row sits centred at the same width as the others */
+@media (min-width: 768px) {
+  .cases > .case:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
+}
 
 .cases__note { margin: 48px auto 0; max-width: 640px; text-align: center; }
 
