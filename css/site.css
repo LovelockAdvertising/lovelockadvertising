@@ -918,8 +918,8 @@ html.menu-open { overflow: hidden; }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
-.press__track { display: flex; width: max-content; animation: press-scroll 60s linear infinite; }
-.press__row--reverse .press__track { animation-direction: reverse; animation-duration: 52s; }
+.press__track { display: flex; width: max-content; animation: press-scroll var(--dur, 60s) linear infinite; }
+.press__row--reverse .press__track { animation-direction: reverse; }
 .press__rows:hover .press__track { animation-play-state: paused; }
 .press__set { display: flex; align-items: center; flex-shrink: 0; }
 .press__set img { display: block; height: var(--h, 26px); width: auto; max-width: none; margin-right: 56px; }
