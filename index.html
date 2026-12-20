@@ -22,7 +22,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/site.css?v=20261217a">
+  <link rel="stylesheet" href="css/site.css?v=20261221a">
+  <!-- HOLIDAY: Christmas layer, shows 1 Dec to 6 Jan only. Remove this block, css/holiday.css and js/holiday.js to retire it. -->
+  <script>(function(){var d=new Date(),m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('xmas');})();</script>
+  <link rel="stylesheet" href="css/holiday.css?v=20261221a">
+  <!-- /HOLIDAY -->
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -126,6 +130,10 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- HOLIDAY: greeting strip -->
+  <div class="xmas-only xmas-banner" role="note">Merry Christmas and a happy New Year <span>from Calem &amp; Will</span> &#127876;</div>
+  <!-- /HOLIDAY -->
+
   <!-- ========== Header ========== -->
   <!-- No id="top" here: the header is sticky, so the logo's #top link would target it and not scroll. A bare #top goes to the top of the page -->
   <header class="header">
@@ -138,10 +146,10 @@
         <div class="nav__item">
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="services-menu">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="nav__menu" id="services-menu">
+            <a href="services-websites.html">Websites</a>
+            <a href="services-seo.html">SEO</a>
             <a href="services-google-ads.html">Google Ads</a>
             <a href="services-meta-ads.html">Meta Ads</a>
-            <a href="services-seo.html">SEO</a>
-            <a href="services-websites.html">Websites</a>
           </div>
         </div>
         <a href="contact.html">Contact</a>
@@ -165,13 +173,14 @@
       <a href="work.html">Clients</a>
       <span class="mobile-nav__label">Services</span>
       <div class="mobile-nav__sub">
+        <a href="services-websites.html">Websites</a>
+        <a href="services-seo.html">SEO</a>
         <a href="services-google-ads.html">Google Ads</a>
         <a href="services-meta-ads.html">Meta Ads</a>
-        <a href="services-seo.html">SEO</a>
-        <a href="services-websites.html">Websites</a>
       </div>
       <a href="contact.html">Contact</a>
     </nav>
+    <!-- HOLIDAY: string of lights --><div class="xmas-only xmas-lights" aria-hidden="true"></div><!-- /HOLIDAY -->
   </header>
 
   <main id="main">
@@ -179,6 +188,29 @@
     <!-- ========== Hero ========== -->
     <!-- The website portfolio slider that used to sit here is saved in _components/website-showcase.html -->
     <section class="hero hero--centred">
+      <!-- HOLIDAY: snow, tree and presents -->
+      <div class="xmas-only xmas-snow" aria-hidden="true"></div>
+      <svg class="xmas-only xmas-tree" viewBox="0 0 160 220" aria-hidden="true">
+        <rect x="70" y="184" width="20" height="26" rx="3" fill="#7A4B2A"/>
+        <path d="M80 30 L128 98 H104 L140 146 H112 L150 192 H10 L48 146 H20 L56 98 H32 Z" fill="#1F7A4D"/>
+        <path d="M80 30 L128 98 H104 L140 146 H112 L150 192 H80 Z" fill="#155C39" opacity=".55"/>
+        <path d="M44 104 Q80 124 116 100 M34 152 Q80 176 128 148" fill="none" stroke="#F2B705" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <circle cx="62" cy="88" r="6" fill="#C8323C"/><circle cx="98" cy="80" r="5" fill="#ECD0E4"/>
+        <circle cx="80" cy="118" r="6" fill="#F2B705"/><circle cx="48" cy="134" r="5.5" fill="#3A8DDE"/>
+        <circle cx="114" cy="128" r="6" fill="#C8323C"/><circle cx="66" cy="168" r="6.5" fill="#ECD0E4"/>
+        <circle cx="104" cy="174" r="6" fill="#F2B705"/><circle cx="30" cy="182" r="5" fill="#C8323C"/><circle cx="134" cy="184" r="5" fill="#3A8DDE"/>
+        <path class="xmas-tree__star" d="M80 6 L85.5 18 L98.5 19.5 L88.8 28.3 L91.6 41 L80 34.5 L68.4 41 L71.2 28.3 L61.5 19.5 L74.5 18 Z" fill="#F2B705"/>
+      </svg>
+      <svg class="xmas-only xmas-gifts" viewBox="0 0 190 120" aria-hidden="true">
+        <rect x="8" y="44" width="78" height="72" rx="4" fill="#C8323C"/><rect x="4" y="34" width="86" height="18" rx="4" fill="#A1222C"/>
+        <rect x="40" y="34" width="14" height="82" fill="#F2B705"/>
+        <path d="M47 34 C30 14 18 26 30 34 M47 34 C64 14 76 26 64 34" fill="none" stroke="#F2B705" stroke-width="5" stroke-linecap="round"/>
+        <rect x="96" y="66" width="56" height="50" rx="4" fill="#1F7A4D"/><rect x="92" y="58" width="64" height="14" rx="4" fill="#155C39"/>
+        <rect x="118" y="58" width="12" height="58" fill="#ECD0E4"/>
+        <path d="M124 58 C112 42 102 52 112 58 M124 58 C136 42 146 52 136 58" fill="none" stroke="#ECD0E4" stroke-width="4" stroke-linecap="round"/>
+        <rect x="158" y="86" width="30" height="30" rx="3" fill="#3A8DDE"/><rect x="169" y="86" width="8" height="30" fill="#F2B705"/><rect x="158" y="97" width="30" height="8" fill="#F2B705"/>
+      </svg>
+      <!-- /HOLIDAY -->
       <div class="wrap hero__center">
         <h1>
           <span class="sr-only">Marketing for accommodation, ski resorts, cabins, chalets, lodges, adventure tours and experiences.</span>
@@ -252,6 +284,7 @@
             <!-- Swap the photo by replacing assets/founders/founders.png (update width/height to match, and re-aim the arrows) -->
             <img src="assets/founders/founders.png" width="865" height="578" loading="lazy"
                  alt="Calem (left) and Will (right), founders of Lovelock Advertising">
+            <!-- HOLIDAY: Santa hats --><svg class="xmas-only xmas-hat xmas-hat--calem" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 134 C38 74 76 26 126 20 C158 16 184 38 178 74 C170 58 152 54 144 64 C150 88 162 112 170 134 Z" fill="#C8323C"/><path d="M100 30 C140 20 172 36 176 64 C168 54 152 52 144 62 C136 50 120 40 100 30 Z" fill="#A1222C" opacity=".6"/><rect x="14" y="120" width="172" height="36" rx="18" fill="#FFFFFF"/><rect x="14" y="120" width="172" height="36" rx="18" fill="none" stroke="#E3E9F2" stroke-width="3"/><circle cx="178" cy="78" r="17" fill="#FFFFFF" stroke="#E3E9F2" stroke-width="3"/></svg><svg class="xmas-only xmas-hat xmas-hat--will" viewBox="0 0 200 170" aria-hidden="true"><path d="M30 134 C38 74 76 26 126 20 C158 16 184 38 178 74 C170 58 152 54 144 64 C150 88 162 112 170 134 Z" fill="#C8323C"/><path d="M100 30 C140 20 172 36 176 64 C168 54 152 52 144 62 C136 50 120 40 100 30 Z" fill="#A1222C" opacity=".6"/><rect x="14" y="120" width="172" height="36" rx="18" fill="#FFFFFF"/><rect x="14" y="120" width="172" height="36" rx="18" fill="none" stroke="#E3E9F2" stroke-width="3"/><circle cx="178" cy="78" r="17" fill="#FFFFFF" stroke="#E3E9F2" stroke-width="3"/></svg><!-- /HOLIDAY -->
           </figure>
           <svg class="tagged__arrows" viewBox="0 0 865 578" aria-hidden="true"><defs><marker id="arrow-suit" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M1 1L7 5L1 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="M156 -6C120 50 170 118 246 132" stroke-width="5" marker-end="url(#arrow-suit)"/><path d="M709 -6C748 56 700 124 622 138" stroke-width="5" marker-end="url(#arrow-suit)"/></svg>
           <span class="tagged__tag tagged__tag--a" aria-hidden="true">Calem</span>
@@ -389,38 +422,33 @@
     <section class="section" id="services">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">What we do</p>
-            <h2 class="h2">Four services.<br>One direction.</h2>
-          </div>
+          <p class="eyebrow">Our services</p>
+          <h2 class="h2">Everything that brings<br class="br-desk"> a guest to book direct.</h2>
         </div>
 
-        <div class="services">
-          <article class="service">
-            <span class="service__num">01</span>
-            <h3>Google Ads</h3>
-            <p>Reach travellers at the moment they search for somewhere to stay or something to do. Campaigns built around direct bookings and measured on revenue, not clicks.</p>
-            <a href="services-google-ads.html" class="text-link">Learn more <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="service">
-            <span class="service__num">02</span>
-            <h3>Meta Ads</h3>
-            <p>Put your property or experience in front of the right travellers on Facebook and Instagram, well before they start comparing options. A reliable lever for shoulder seasons and quiet midweeks.</p>
-            <a href="services-meta-ads.html" class="text-link">Learn more <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="service">
-            <span class="service__num">03</span>
-            <h3>SEO + GEO</h3>
-            <p>Rank higher on Google and get recommended by AI search tools like ChatGPT and Google&rsquo;s AI Overviews, so more guests find you and book direct instead of through platforms that take a commission.</p>
-            <a href="services-seo.html" class="text-link">Learn more <span aria-hidden="true">&rarr;</span></a>
-          </article>
-          <article class="service">
-            <span class="service__num">04</span>
+        <div class="home-svc">
+          <a class="home-svc__row" href="services-websites.html">
             <h3>Websites</h3>
-            <p>Fast, considered websites with direct booking built in. Turn browsers into guests, own your guest relationships and rely less on the booking platforms that take a cut of every stay.</p>
-            <a href="services-websites.html" class="text-link">Learn more <span aria-hidden="true">&rarr;</span></a>
-          </article>
+            <p>Fast, considered websites with direct booking built in. Guests book with you, you keep the guest relationship, and no platform takes a cut of the stay.</p>
+            <span class="home-svc__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="home-svc__row" href="services-seo.html">
+            <h3>SEO + GEO</h3>
+            <p>Rank higher on Google and get recommended by AI search tools like ChatGPT and Google&rsquo;s AI Overviews, so guests find you without you paying for every click.</p>
+            <span class="home-svc__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="home-svc__row" href="services-google-ads.html">
+            <h3>Google Ads</h3>
+            <p>Reach travellers the moment they search for somewhere to stay or something to do. Campaigns built around direct bookings and measured on revenue, not clicks.</p>
+            <span class="home-svc__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="home-svc__row" href="services-meta-ads.html">
+            <h3>Meta Ads</h3>
+            <p>Facebook and Instagram ads that put your property in front of the right travellers before they start comparing options. A reliable lever for shoulder seasons and quiet midweeks.</p>
+            <span class="home-svc__arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
+        <p class="home-svc__note">Got another project in mind? Every proposal we write is built around your business. No set packages, no two projects the same. <a href="contact.html">Tell us what you need</a>.</p>
       </div>
     </section>
 
@@ -581,10 +609,10 @@
       </div>
 
       <nav class="footer__nav" aria-label="Footer">
+        <a href="services-websites.html">Websites</a>
+        <a href="services-seo.html">SEO</a>
         <a href="services-google-ads.html">Google Ads</a>
         <a href="services-meta-ads.html">Meta Ads</a>
-        <a href="services-seo.html">SEO</a>
-        <a href="services-websites.html">Websites</a>
         <a href="about.html">Our Story</a>
         <a href="work.html">Clients</a>
         <a href="contact.html">Contact</a>
@@ -602,5 +630,6 @@
   </footer>
 
   <script src="js/site.js?v=20260926"></script>
+  <!-- HOLIDAY --><script src="js/holiday.js?v=20261221a"></script><!-- /HOLIDAY -->
 </body>
 </html>
