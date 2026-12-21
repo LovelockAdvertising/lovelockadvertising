@@ -134,13 +134,14 @@ p { margin: 0; }
 /* Logo image in the header (the SVG has built-in padding, so it runs a little taller than the text) */
 .wordmark img { height: 26px; width: auto; }
 @media (max-width: 420px) { .wordmark img { height: 24px; } }
+/* Phones and tablets: bigger header logo, scaled so it always fits beside Menu */
+.header .wordmark img { height: min(34px, 8.2vw); }
 /* Smallest phones (320px): tighten the header so Menu fits on screen */
 @media (max-width: 359px) {
   :root { --gutter: 16px; }
   .header__inner { gap: 10px; }
   .wordmark { font-size: 15px; gap: 6px; }
-  .wordmark img { height: 20px; }
-  .call-btn { width: 38px; height: 38px; }
+  .footer .wordmark img { height: 20px; }
   .menu-btn { padding: 8px 10px; gap: 6px; }
 }
 .nav { display: none; }
@@ -151,15 +152,6 @@ p { margin: 0; }
 }
 .nav a:hover { border-bottom-color: var(--navy); }
 .header__actions { display: none; align-items: center; gap: 24px; }
-/* Round tap-to-call button beside Menu (mobile only) */
-.call-btn {
-  display: inline-grid; place-items: center; flex: none;
-  width: 42px; height: 42px; margin-left: auto;
-  border: 2px solid var(--navy); border-radius: 50%;
-  color: var(--navy); text-decoration: none;
-  transition: background-color .15s ease;
-}
-.call-btn:hover { background: var(--pink); }
 .menu-btn {
   display: inline-flex; align-items: center; gap: 8px;
   font: 600 15px var(--font-body); color: var(--ink);
@@ -242,7 +234,7 @@ html.menu-open { overflow: hidden; }
   .header__inner { display: grid; grid-template-columns: 1fr auto 1fr; }
   .header__actions { display: flex; justify-self: end; }
   .nav { display: flex; gap: 32px; }
-  .menu-btn, .call-btn, .mobile-nav, .mobile-nav.is-open { display: none; }
+  .menu-btn, .mobile-nav, .mobile-nav.is-open { display: none; }
   .header .wordmark img { height: 38px; }
 }
 
