@@ -30,6 +30,8 @@
     repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px);
 }
 .xmas-banner span { white-space: nowrap; }
+/* Phones: greeting on two lines */
+@media (max-width: 639px) { .xmas-banner span { display: block; } }
 
 /* ---------- String of lights hanging under the header ---------- */
 .xmas .xmas-lights {
