@@ -30,6 +30,8 @@
 .newyear .hero--centred h1 { color: #fff; }
 .newyear .hero--centred .rotor > span { -webkit-text-stroke-color: #fff; }
 .newyear .hero--centred .hero__sub { color: #E3EAF6; }
+.newyear .hero--centred .hero-rating { color: #E3EAF6; }
+.newyear .hero--centred .hero-rating strong { color: #fff; }
 @supports not (-webkit-text-stroke: 2px black) { .newyear .hero--centred .rotor > span { color: #fff; } }
 
 .newyear .hero__actions .btn--primary { background: var(--pink); border-color: var(--pink); color: var(--navy); }
