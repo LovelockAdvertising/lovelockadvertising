@@ -840,35 +840,44 @@ html.menu-open { overflow: hidden; }
 .contact-list dd { margin: 4px 0 0; font-size: 17px; color: var(--ink); overflow-wrap: anywhere; }
 .contact-list a { color: var(--ink); text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-/* Google Calendar booking embed. Google's page is white and can't be restyled,
-   so it sits in a white card with the ice-blue panel frame around it.
-   The iframe can't auto-size and Google's time list runs long, so the frame is sized to the
-   screen: the whole card stays in view and only the time slots scroll inside it. */
-.booking {
-  background: #fff; border-radius: 14px; overflow: hidden;
-  border: 8px solid var(--surface);
-  box-shadow: 0 1px 2px rgba(35,57,114,.06), 0 8px 24px rgba(35,57,114,.07);
+/* ---------- Contact page: one short form, everything else secondary ---------- */
+.contact { padding: 56px 0 64px; }
+.contact__grid { display: grid; gap: 28px; }
+.contact__intro { text-align: center; }
+.contact__intro p { color: var(--muted); margin: 14px auto 0; max-width: 480px; }
+.contact__card { background: var(--surface); border-radius: 16px; padding: 24px 20px; }
+.contact-form label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.contact-form input[type="text"], .contact-form textarea {
+  display: block; width: 100%; margin-bottom: 18px; padding: 14px 16px;
+  font: inherit; font-size: 17px; color: var(--ink);
+  background: #fff; border: 1.5px solid #8A96B8; border-radius: 10px;
 }
-.booking__frame { display: none; width: 100%; height: 560px; height: clamp(480px, calc(100svh - 140px), 720px); border: 0; }
-/* Phones get a button to Google's full-screen booking page instead of the frame */
-.booking__mobile { padding: 32px 24px; text-align: center; }
-.booking__mobile h3 { font-size: 28px; }
-.booking__mobile p { margin: 12px auto 24px; max-width: 360px; color: var(--muted); }
-.booking__mobile .btn { width: 100%; max-width: 320px; }
-@media (min-width: 768px) {
-  .booking { border-width: 12px; }
-  .booking__frame { display: block; }
-  .booking__mobile { display: none; }
+.contact-form textarea { resize: vertical; min-height: 116px; }
+.contact-form ::placeholder { color: var(--muted); opacity: 1; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--navy); outline: 3px solid var(--pink); outline-offset: 0; }
+.contact-form [aria-invalid="true"] { border-color: #B3261E; }
+.contact-form__send { width: 100%; padding: 17px 28px; font-size: 18px; font-weight: 600; }
+.contact-form__send[disabled] { opacity: .65; cursor: default; }
+.contact-form__error { margin-top: 14px; font-size: 16px; color: #9B1C15; }
+.contact-form__error a { font-weight: 600; }
+.contact-form__done { padding: 40px 0; text-align: center; outline: none; }
+.contact-form__done h3 { font-size: 36px; }
+.contact-form__done p { margin-top: 12px; }
+.contact-form [hidden], .contact__card > [hidden] { display: none; }
+.contact__other { text-align: center; }
+.contact__other-title { font-weight: 700; }
+.contact__call { margin-top: 6px; }
+.contact__note { margin: 6px auto 24px; max-width: 480px; color: var(--muted); }
+.contact__other ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.contact__other li { padding: 6px 0; color: var(--muted); }
+.contact__other a { color: var(--ink); font-weight: 600; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (min-width: 960px) {
+  .contact { padding: 96px 0; }
+  .contact__grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 80px; row-gap: 36px; }
+  .contact__intro, .contact__other { text-align: left; }
+  .contact__intro p, .contact__note { margin-left: 0; }
+  .contact__card { grid-column: 2; grid-row: 1 / 3; align-self: start; padding: 36px; }
 }
-@media (max-width: 767px) { .booking__note { display: none; } }
-.booking__intl {
-  margin: 24px auto 0; max-width: 720px; padding: 14px 20px;
-  background: var(--pink); border-radius: var(--radius);
-  font-size: 16px; color: var(--ink); text-align: center;
-}
-.booking__intl a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.booking__note { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
-.booking__note a { color: var(--ink); text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---------- Numbered process ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
