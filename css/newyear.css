@@ -1,0 +1,36 @@
+/* ==========================================================
+   New Year layer for the homepage
+   Everything here only shows when <html> has the class "newyear".
+   That class is added by the small script in the <head> of
+   index.html, until Monday 4 January 2027.
+   To remove it for good: delete this file, js/newyear.js,
+   and every block marked NEWYEAR in index.html.
+   ========================================================== */
+
+.ny-only { display: none; }
+.newyear .ny-only { display: block; }
+
+/* ---------- Greeting strip above the header ---------- */
+.ny-banner {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  padding: 9px var(--gutter);
+}
+
+/* ---------- Hero: night sky and fireworks ---------- */
+.newyear .hero--centred {
+  position: relative;
+  background: linear-gradient(180deg, #0E1938 0%, var(--navy-deep) 60%, var(--navy) 100%);
+}
+.newyear .hero__center { position: relative; z-index: 1; }
+.ny-fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+.newyear .hero--centred h1 { color: #fff; }
+.newyear .hero--centred .rotor > span { -webkit-text-stroke-color: #fff; }
+.newyear .hero--centred .hero__sub { color: #E3EAF6; }
+@supports not (-webkit-text-stroke: 2px black) { .newyear .hero--centred .rotor > span { color: #fff; } }
+
+.newyear .hero__actions .btn--primary { background: var(--pink); border-color: var(--pink); color: var(--navy); }
+.newyear .hero__actions .btn--primary:hover { background: #fff; border-color: #fff; }

@@ -236,6 +236,7 @@ html.menu-open { overflow: hidden; }
   .nav { display: flex; gap: 32px; }
   .menu-btn, .mobile-nav, .mobile-nav.is-open { display: none; }
   .header .wordmark img { height: 38px; }
+  .header .wordmark { justify-self: start; } /* link is only as wide as the logo, not the whole column */
 }
 
 /* ---------- Hero ---------- */
