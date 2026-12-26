@@ -743,6 +743,16 @@ html.menu-open { overflow: hidden; }
 }
 .hero-rating strong { color: var(--ink); font-weight: 700; }
 .hero-rating__stars { display: flex; gap: 2px; color: #F4B400; }
+/* Google logo and blue tick after the rating */
+.rating-marks { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.svc-creds .rating-marks { vertical-align: -3px; }
+@media (min-width: 960px) { .svc-creds .rating-marks { margin-left: 4px; } }
+@media (max-width: 400px) {
+  .hero-rating { gap: 7px; font-size: 15px; white-space: nowrap; }
+  .hero-rating__stars svg, .hero-rating .rating-marks svg { width: 16px; height: 16px; }
+  .hero-rating .rating-marks { gap: 4px; }
+}
+@media (max-width: 340px) { .hero-rating { gap: 5px; font-size: 14px; } .hero-rating__stars { gap: 0; } }
 
 /* Section with a subtle top rule, for stacking sections on inner pages */
 .section--rule { border-top: 1px solid var(--line); }
