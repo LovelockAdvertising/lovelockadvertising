@@ -111,6 +111,10 @@ p { margin: 0; }
   transition: border-color .15s ease, color .15s ease;
 }
 .text-link:hover { border-color: var(--navy); background: var(--pink); }
+/* Longer links wrap neatly on phones: underline follows the words, arrow stays with the last one */
+@media (max-width: 479px) {
+  .text-link--long { display: inline-block; border-bottom: 0; text-decoration: underline 2px var(--pink); text-underline-offset: 6px; }
+}
 
 /* ---------- Header ---------- */
 .header {
@@ -535,11 +539,18 @@ html.menu-open { overflow: hidden; }
 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 15px; }
-.footer__top { display: grid; gap: 32px; }
 .footer__about p { color: var(--muted); margin-top: 16px; max-width: 640px; }
-.footer__contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.footer__contact a { color: var(--muted); text-decoration: none; }
-.footer__contact a:hover { color: var(--ink); }
+/* Social and contact links: icons under the paragraph on phones, plain words on the right on desktop */
+.footer__social { display: flex; gap: 14px; margin-top: 28px; }
+.footer__social a { color: var(--navy); text-decoration: none; }
+@media (max-width: 899px) {
+  .footer__social a {
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: var(--surface); transition: background-color .15s ease;
+  }
+  .footer__social a:hover { background: var(--pink); }
+  .footer__social span { display: none; }
+}
 .footer__nav {
   display: flex; flex-wrap: wrap; gap: 10px 32px;
   margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -555,8 +566,14 @@ html.menu-open { overflow: hidden; }
 .footer__bottom a { color: var(--muted); text-decoration: none; }
 .footer__bottom a:hover { color: var(--ink); }
 @media (min-width: 900px) {
-  .footer__top { grid-template-columns: minmax(0, 640px) max-content; justify-content: space-between; align-items: end; }
-  .footer__contact { text-align: right; }
+  .footer__top { display: flex; justify-content: space-between; align-items: end; gap: 48px; }
+  .footer__social { flex: none; margin-top: 0; flex-direction: column; gap: 10px; text-align: right; }
+  .footer__social svg { display: none; }
+  .footer__social a { color: var(--muted); }
+  .footer__social a:hover { color: var(--ink); }
+  /* Email and Call first */
+  .footer__social a[href^="mailto"], .footer__social a[href^="tel"] { order: -1; }
+  .footer__social a[href*="instagram"] { order: 1; }
 }
 
 /* ---------- Homepage hero: centred, rotating word ---------- */
