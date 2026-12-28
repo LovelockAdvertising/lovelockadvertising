@@ -17,6 +17,8 @@ body.card-page { background: #fff; }
 .card__btn:hover { background: var(--pink); }
 /* Save my contact: phones and tablets only, hidden where the main input is a mouse */
 @media (hover: hover) and (pointer: fine) { .card__save { display: none; } }
+/* Also hidden inside Instagram, Facebook and LinkedIn, which block .vcf files (class set in calem.html) */
+.in-app .card__save { display: none; }
 .card__signoff { margin-top: 48px; text-align: center; font-size: 13px; color: var(--muted); }
 .card__signoff img { height: 20px; width: auto; margin: 0 auto 6px; }
 @media (min-width: 540px) {
