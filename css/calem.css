@@ -1,0 +1,25 @@
+/* Calem's online business card (calem.html). Loads after site.css */
+body.card-page { background: #fff; }
+.card { max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
+.card__banner { height: 128px; background: var(--navy); }
+.card__body { padding: 0 var(--gutter); }
+.card__photo {
+  width: 148px; height: 148px; margin-top: -92px;
+  border: 4px solid #fff; border-radius: 50%;
+  background: var(--card); object-fit: cover;
+}
+.card h1 { margin-top: 16px; font-size: 36px; }
+.card__title { margin-top: 10px; font-size: clamp(13px, 3.55vw, 16px); /* keeps the job title on one line on most phones */ line-height: 1.5; }
+.card__links { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.card__links .btn { position: relative; width: 100%; min-height: 54px; padding: 12px 52px; transition: none; }
+.card__links svg { position: absolute; left: 20px; top: 50%; margin-top: -11px; }
+.card__btn { background: #fff; color: var(--navy); border-color: var(--navy); }
+.card__btn:hover { background: var(--pink); }
+/* Save my contact: phones and tablets only, hidden where the main input is a mouse */
+@media (hover: hover) and (pointer: fine) { .card__save { display: none; } }
+.card__signoff { margin-top: 48px; text-align: center; font-size: 13px; color: var(--muted); }
+.card__signoff img { height: 20px; width: auto; margin: 0 auto 6px; }
+@media (min-width: 540px) {
+  .card { padding-top: 40px; }
+  .card__banner { height: 144px; border-radius: var(--radius) var(--radius) 0 0; }
+}
