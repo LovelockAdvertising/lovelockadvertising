@@ -36,7 +36,7 @@
   }
 
   var year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
+  if (year) year.textContent = Math.max(2027, new Date().getFullYear());
 
   // Testimonials: auto-scroll marquee on desktop, manual swipe on mobile
   var quotes = document.querySelector('.quotes');

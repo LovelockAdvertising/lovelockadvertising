@@ -558,6 +558,10 @@ html.menu-open { overflow: hidden; }
 }
 .footer__nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
 .footer__nav a:hover { color: var(--muted); }
+/* Connect page and Privacy policy: in the link row on desktop, in the bottom row on phones */
+@media (max-width: 899px) { .footer__desktop { display: none; } }
+@media (min-width: 900px) { .footer__mobile { display: none; } }
+@media (min-width: 900px) and (max-width: 1023px) { .footer__nav { column-gap: 18px; } } /* keeps the links on one line */
 .footer__legal { margin-top: 24px; font-size: 13px; line-height: 1.7; color: var(--muted); }
 .footer__legal p { margin: 0; }
 .footer__bottom {
@@ -568,6 +572,8 @@ html.menu-open { overflow: hidden; }
 .footer__bottom a:hover { color: var(--ink); }
 @media (min-width: 900px) {
   .footer__top { display: flex; justify-content: space-between; align-items: end; gap: 48px; }
+  .footer__nav, .footer__bottom { justify-content: center; }
+  .footer__legal, .footer__bottom { text-align: center; }
   .footer__social { flex: none; margin-top: 0; flex-direction: column; gap: 10px; text-align: right; }
   .footer__social svg { display: none; }
   .footer__social a { color: var(--muted); }
