@@ -1,7 +1,18 @@
 /* Calem's online business card (calem.html). Loads after site.css */
 body.card-page { background: #fff; }
 .card { max-width: 480px; margin: 0 auto; padding-bottom: 40px; }
-.card__banner { height: 128px; background: var(--navy); }
+/* Same design as Calem's LinkedIn banner, with the text to the right of the photo.
+   The font size fills the space beside the photo; both lines scale together so their edges line up */
+.card__banner {
+  display: flex; flex-direction: column; justify-content: center;
+  height: 128px; padding-left: 180px; background: var(--navy);
+  color: #fff; white-space: nowrap;
+  font-size: min(calc((100vw - 196px) / 8.5), 32px);
+}
+.card__banner p { margin: 0; color: inherit; }
+.card__banner span { color: var(--pink); }
+.card__wordmark { font-family: var(--font-head); font-size: 1em; line-height: 1.2; text-transform: uppercase; }
+.card__tagline { font-size: .58em; font-weight: 500; line-height: 1.3; } /* two lines on phones so it stays readable */
 .card__body { padding: 0 var(--gutter); }
 .card__photo {
   width: 148px; height: 148px; margin-top: -92px;
@@ -23,5 +34,7 @@ body.card-page { background: #fff; }
 .card__signoff img { height: 20px; width: auto; margin: 0 auto 6px; }
 @media (min-width: 540px) {
   .card { padding-top: 40px; }
-  .card__banner { height: 144px; border-radius: var(--radius) var(--radius) 0 0; }
+  .card__banner { height: 144px; padding-left: 188px; border-radius: var(--radius) var(--radius) 0 0; }
+  .card__tagline { font-size: .3207em; line-height: 1.5; }
+  .card__tagline br { display: none; }
 }
