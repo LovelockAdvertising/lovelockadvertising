@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/site.css?v=20270102a">
+  <link rel="stylesheet" href="css/site.css?v=20270102b">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -215,7 +215,7 @@
     </section>
 
     <!-- ========== Client highlight ========== -->
-    <!-- Photo: assets/partners/basalt-highlight-900.jpg / -1400.jpg (aerial photo, right side already cropped off). Crop position is set by .feature__img img object-position in css/site.css -->
+    <!-- Video: assets/partners/basalt-highlight.mp4 (silent, loops). js/site.js plays it only while on screen. The poster photo shows until it plays, and for visitors who ask for less motion. Crop position is set by .feature__img video object-position in css/site.css -->
     <section class="section" id="client-highlight">
       <div class="wrap">
         <div class="section-head">
@@ -225,7 +225,7 @@
         </div>
 
         <article class="feature">
-          <figure class="feature__img"><img src="assets/partners/basalt-highlight-900.jpg" srcset="assets/partners/basalt-highlight-900.jpg 900w, assets/partners/basalt-highlight-1400.jpg 1400w" sizes="(min-width: 960px) 500px, 100vw" width="1400" height="1295" loading="lazy" alt="Aerial view of the Basalt Orange studios at golden hour, surrounded by orchards and rolling hills in Orange, NSW"></figure>
+          <figure class="feature__img"><video class="js-inview-video" src="assets/partners/basalt-highlight.mp4" poster="assets/partners/basalt-highlight-900.jpg" width="854" height="480" muted loop playsinline preload="none" role="img" aria-label="Video of Basalt Orange: sunrise over the orchards, the studios from the air and the studio interiors in Orange, NSW"></video></figure>
           <div class="feature__body">
             <span class="case__tag">Ongoing partnership</span>
             <p class="case__meta">Luxury studios <span aria-hidden="true">&middot;</span> NSW, Australia</p>
@@ -591,6 +591,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=20261231a"></script>
+  <script src="js/site.js?v=20270102b"></script>
 </body>
 </html>

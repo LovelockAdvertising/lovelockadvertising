@@ -176,3 +176,20 @@
     start();
   }
 })();
+
+/* Silent looping videos: play only while on screen, and never for visitors who ask for less motion */
+(function () {
+  var videos = document.querySelectorAll('.js-inview-video');
+  if (!videos.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var video = entry.target;
+      if (!entry.isIntersecting) { video.pause(); return; }
+      video.muted = true;
+      var playing = video.play();
+      if (playing) playing.catch(function () {}); // blocked (e.g. low power mode): the poster photo stays
+    });
+  }, { threshold: 0.2 });
+  videos.forEach(function (video) { observer.observe(video); });
+})();
