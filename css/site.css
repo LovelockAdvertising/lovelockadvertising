@@ -778,6 +778,16 @@ html.menu-open { overflow: hidden; }
 }
 @media (max-width: 340px) { .hero-rating { gap: 5px; font-size: 14px; } .hero-rating__stars { gap: 0; } }
 
+/* ---------- Homepage hero: solid Lovelock blue, white text, pink button ---------- */
+.hero--centred { background: var(--navy); }
+.hero--centred h1 { color: #fff; }
+.hero--centred .rotor > span { -webkit-text-stroke-color: #fff; }
+.hero--centred .hero__sub { color: #E3EAF6; }
+.hero--centred .hero-rating { background: #fff; color: var(--navy); border-radius: 999px; padding: 3px 10px; line-height: 1.4; } /* tight white bar behind the Google rating */
+@supports not (-webkit-text-stroke: 2px black) { .hero--centred .rotor > span { color: #fff; } }
+.hero--centred .btn--primary { background: var(--pink); border-color: var(--pink); color: var(--navy); }
+.hero--centred .btn--primary:hover { background: #fff; border-color: #fff; }
+
 /* Section with a subtle top rule, for stacking sections on inner pages */
 .section--rule { border-top: 1px solid var(--line); }
 
