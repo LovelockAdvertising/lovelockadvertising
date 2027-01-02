@@ -690,8 +690,14 @@ html.menu-open { overflow: hidden; }
   background: var(--surface); border-radius: 14px; overflow: hidden;
   box-shadow: 0 1px 2px rgba(35,57,114,.06), 0 8px 24px rgba(35,57,114,.07);
 }
-.feature__img { margin: 0; aspect-ratio: 14 / 13; overflow: hidden; background: var(--card); }
+.feature__img { position: relative; margin: 0; aspect-ratio: 14 / 13; overflow: hidden; background: var(--card); }
 .feature__img img, .feature__img video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+/* Client logo over the top left of the video, with a soft shade behind it so white shows on bright skies */
+.feature__img:has(.feature__logo)::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 45%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20,20,18,.6), rgba(20,20,18,0));
+}
+.feature__img .feature__logo { position: absolute; inset: 20px auto auto 20px; z-index: 1; width: 104px; height: auto; object-fit: contain; }
 .feature__body { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px 30px; }
 .feature__body .case__meta { margin-top: 18px; }
 .feature__title { font-size: 30px; margin-top: 8px; }
@@ -714,6 +720,7 @@ html.menu-open { overflow: hidden; }
   .feature__title { font-size: 38px; }
   .feature__img { aspect-ratio: auto; position: relative; min-height: 460px; }
   .feature__img img, .feature__img video { position: absolute; inset: 0; }
+  .feature__img .feature__logo { inset: 26px auto auto 28px; width: 120px; }
   .feature__body { padding: 44px 44px 40px; justify-content: center; }
 }
 
